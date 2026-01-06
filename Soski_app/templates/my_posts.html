@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Мои публикации</h1>
+    <a href="{% url 'post_create' %}">Создать новый пост</a>
+
+    {% for post in posts %}
+        <article>
+            <h3>{{ post.title }}</h3>
+            <p>{{ post.content }}</p>
+            <p><small>Дата: {{ post.created_at }}</small></p>
+
+            <nav>
+                <a href="{% url 'post_update' post.pk %}">Редактировать</a>
+                <span> | </span>
+                <a href="{% url 'post_delete' post.pk %}">Удалить</a>
+            </nav>
+            </article>
+        <hr>
+    {% empty %}
+        <p>Вы еще ничего не написали.</p>
+    {% endfor %}
+{% endblock %}

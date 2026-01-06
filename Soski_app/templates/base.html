@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Soski App</title>
+</head>
+<body>
+    <style>
+        /* Общие настройки */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Навигация (Шапка) */
+        header {
+            background: #ffffff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        header a {
+            text-decoration: none;
+            color: #007bff;
+            margin-left: 15px;
+            font-weight: 500;
+        }
+
+        header a:hover { text-decoration: underline; }
+
+        /* Контейнер для контента */
+        main {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Карточки постов */
+        article {
+            background: #fff;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        article h2, article h3 {
+            margin-top: 0;
+            color: #222;
+        }
+
+        /* Кнопки и ссылки действий */
+        .btn, button, nav a[href*="vote"], nav a[href*="edit"], nav a[href*="delete"] {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Цвета для кнопок */
+        a[href*="up"] { background: #e7f3ff; color: #007bff; }
+        a[href*="down"] { background: #fff0f0; color: #dc3545; }
+        a[href*="edit"] { background: #e6ffed; color: #28a745; }
+        a[href*="delete"] { background: #fff5f5; color: #d73a49; }
+        button[type="submit"] { background: #007bff; color: white; padding: 10px 20px; }
+
+        /* Формы */
+        form p { margin-bottom: 1rem; }
+        input[type="text"], textarea, input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box; /* Чтобы padding не раздувал ширину */
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #888;
+            font-size: 0.8rem;
+        }
+    </style>
+    <header>
+        <a href="{% url 'post_list' %}">Главная</a>
+        <nav>
+            {% if user.is_authenticated %}
+                <a href="{% url 'post_list' %}">Все посты</a>
+                <a href="{% url 'my_posts' %}">Мои посты</a>
+                <span>Вы вошли как: {{ user.username }}</span>
+                <a href="{% url 'logout' %}">Выйти</a>
+            {% else %}
+                <a href="{% url 'login_view' %}">Вход</a>
+                <a href="{% url 'register' %}">Регистрация</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Skibidi</p>
+    </footer>
+</body>
+</html>
